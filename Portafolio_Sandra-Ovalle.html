@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandra Ovalle — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0D0D0D;
+    --surface: #141414;
+    --surface-2: #1C1C1C;
+    --gold: #C9A96E;
+    --gold-dim: #8A6E42;
+    --cream: #F0EDE8;
+    --muted: #6B6762;
+    --subtle: #2A2A2A;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--subtle);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .lang-btn {
+    background: none;
+    border: 0.5px solid var(--subtle);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    padding: 5px 12px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .lang-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 3rem;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(201,169,110,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 0.5px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    max-width: 900px;
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #0D0D0D;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: #D4B57A; }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border: 0.5px solid var(--subtle);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    color: var(--cream);
+    border-color: var(--muted);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 0;
+    height: 0.5px;
+    background: var(--gold);
+    animation: grow-line 1.5s ease forwards 1s;
+  }
+
+  @keyframes grow-line {
+    to { width: 40px; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 0.5px;
+    background: var(--gold);
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    color: var(--cream);
+  }
+
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #A09C97;
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .fact-card {
+    border-left: 1px solid var(--gold-dim);
+    padding-left: 1.5rem;
+  }
+
+  .fact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .fact-value {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--cream);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--subtle);
+    border: 1px solid var(--subtle);
+    margin-bottom: 4rem;
+  }
+
+  .skill-group {
+    background: var(--bg);
+    padding: 2rem;
+  }
+
+  .skill-group-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    color: #8A8680;
+    border: 0.5px solid var(--subtle);
+    padding: 4px 10px;
+    border-radius: 1px;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--gold-dim);
+    color: var(--cream);
+  }
+
+  .tag.learning {
+    border-color: rgba(201,169,110,0.3);
+    color: var(--gold-dim);
+  }
+
+  /* PROJECTS */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--subtle);
+    border: 1px solid var(--subtle);
+  }
+
+  .project-item {
+    background: var(--bg);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .project-item:hover { background: var(--surface); }
+
+  .project-num {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--muted);
+    padding-top: 2px;
+    min-width: 2rem;
+  }
+
+  .project-name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 1rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .ptag {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 0.5px solid rgba(138,110,66,0.4);
+    padding: 3px 8px;
+    border-radius: 1px;
+  }
+
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--subtle);
+    padding-top: 4px;
+    transition: all 0.2s;
+  }
+
+  .project-item:hover .project-arrow {
+    color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  /* EXPERIENCE */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 0.5px solid var(--subtle);
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-period {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding-top: 4px;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-desc {
+    font-size: 0.85rem;
+    color: #7A7672;
+    line-height: 1.8;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    text-align: center;
+    padding: 8rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-wrap::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,169,110,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-wrap h2 { margin-bottom: 1rem; }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border: 0.5px solid var(--subtle);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    color: var(--gold);
+    border-color: var(--gold-dim);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--subtle);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-name {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-note {
+    font-size: 0.72rem;
+    color: #3A3834;
+    letter-spacing: 0.05em;
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    opacity: 0.4;
+    margin: 0 auto;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    nav { padding: 0 1.5rem; }
+    .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    h1 { font-size: 2.8rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .project-item { grid-template-columns: auto 1fr; padding: 1.5rem; }
+    .project-arrow { display: none; }
+    .contact-wrap { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+
+  /* Project portfolio refresh */
+  .projects-intro { max-width: 650px; color: var(--muted); font-size: .95rem; line-height: 1.8; margin: -1rem 0 2.2rem; }
+  .project-card { grid-template-columns: auto minmax(0,1fr) auto; cursor: default; }
+  .project-card:hover { background: var(--surface); }
+  .project-cover { width: min(100%, 700px); aspect-ratio: 16/7; overflow: hidden; border: 1px solid var(--border); background: var(--surface); margin-bottom: 1.35rem; }
+  .project-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .45s ease; }
+  .project-card:hover .project-cover img { transform: scale(1.025); }
+  .project-kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; margin: .15rem 0 .8rem; }
+  .project-private { color: var(--muted); font-size: .72rem; margin: 1rem 0 .7rem; }
+  .kofi-link { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold-dim); }
+  .kofi-link:hover { border-bottom-color: var(--gold); }
+  .gallery-btn { border: 1px solid var(--gold); background: transparent; color: var(--gold); padding: .7rem 1rem; font: inherit; font-size: .76rem; letter-spacing: .05em; cursor: pointer; transition: .2s; }
+  .gallery-btn:hover { background: var(--gold); color: var(--bg); }
+  .project-card .project-arrow { align-self: center; }
+  .gallery-modal { position: fixed; inset: 0; z-index: 9999; background: rgba(9,9,9,.94); display: none; padding: 2rem; overflow-y: auto; }
+  .gallery-modal.open { display: block; }
+  .gallery-modal-header { position: sticky; top: 0; z-index: 2; background: rgba(9,9,9,.96); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0 1.3rem; border-bottom: 1px solid rgba(190,160,100,.25); margin-bottom: 1.4rem; }
+  .gallery-modal-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); margin: 0; }
+  .gallery-close { background: transparent; border: 1px solid var(--gold); color: var(--gold); font-size: 1.2rem; padding: .45rem .8rem; cursor: pointer; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1rem; max-width: 1500px; margin: auto; }
+  .gallery-thumb { background: var(--surface); border: 1px solid var(--border); padding: .5rem; cursor: zoom-in; }
+  .gallery-thumb img { width: 100%; display: block; height: auto; }
+  .gallery-thumb p { color: var(--muted); font-size: .72rem; margin: .55rem .15rem .2rem; overflow-wrap: anywhere; }
+  .image-viewer { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.97); display: none; align-items: center; justify-content: center; padding: 2rem; cursor: zoom-out; }
+  .image-viewer.open { display: flex; }
+  .image-viewer img { max-width: 96vw; max-height: 92vh; object-fit: contain; }
+  .image-viewer-close { position: absolute; top: 1rem; right: 1.3rem; color: white; font-size: 2rem; background: transparent; border: 0; cursor: pointer; }
+  @media(max-width: 700px) {
+    .project-card { grid-template-columns: auto minmax(0,1fr); gap: 1rem; }
+    .project-card .project-arrow { display: none; }
+    .project-cover { aspect-ratio: 16/9; }
+    .gallery-modal { padding: 1rem; }
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Sandra Ovalle</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-es="Sobre mí" data-en="About">Sobre mí</a></li>
+    <li><a href="#skills" data-es="Habilidades" data-en="Skills">Habilidades</a></li>
+    <li><a href="#projects" data-es="Proyectos" data-en="Projects">Proyectos</a></li>
+    <li><a href="#experience" data-es="Experiencia" data-en="Experience">Experiencia</a></li>
+    <li><a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a></li>
+    <li><button class="lang-btn" id="langToggle">EN</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <p class="hero-eyebrow" data-es="Desarrolladora · E-commerce · Guadalajara, MX" data-en="Developer · E-commerce · Guadalajara, MX">Desarrolladora · E-commerce · Guadalajara, MX</p>
+  <h1 data-es="Donde la <em>lógica</em><br>encuentra el <em>diseño</em>" data-en="Where <em>logic</em><br>meets <em>design</em>">Donde la <em>lógica</em><br>encuentra el <em>diseño</em></h1>
+  <p class="hero-sub" data-es="Soy Sandra, desarrolladora de software con perfil híbrido: construyo sistemas funcionales y cuido cada detalle visual. Enfocada en desarrollo web con PHP y MySQL, sistemas de gestión y e-commerce." data-en="I'm Sandra, a hybrid software developer who builds functional systems while caring for every visual detail. Focused on PHP and MySQL web development, management systems, and e-commerce.">Soy Sandra, desarrolladora de software con perfil híbrido: construyo sistemas funcionales y cuido cada detalle visual. Enfocada en desarrollo web con PHP y MySQL, sistemas de gestión y e-commerce.</p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary" data-es="Ver proyectos →" data-en="View projects →">Ver proyectos →</a>
+    <a href="#contact" class="btn-ghost" data-es="Hablemos" data-en="Let's talk">Hablemos</a>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-line"></span>
+    <span data-es="Desplaza para explorar" data-en="Scroll to explore">Desplaza para explorar</span>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal" data-es="Sobre mí" data-en="About me">Sobre mí</p>
+  <h2 class="reveal" data-es="Perfil <em>dual</em>,<br>perspectiva integral" data-en="<em>Dual</em> profile,<br>holistic perspective">Perfil <em>dual</em>,<br>perspectiva integral</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p data-es="Cuento con formación en Desarrollo de Software por FiTecH y una carrera técnica en Programación por CETIS 14. Mi experiencia combina el mundo del desarrollo con operaciones de e-commerce, lo que me da una visión completa del ciclo de vida de un producto digital." data-en="I hold a Software Development degree from FiTecH and a Technical Programming diploma from CETIS 14. My experience bridges development with e-commerce operations, giving me a complete view of the digital product lifecycle.">Cuento con formación en Desarrollo de Software por FiTecH y una carrera técnica en Programación por CETIS 14. Mi experiencia combina el mundo del desarrollo con operaciones de e-commerce, lo que me da una visión completa del ciclo de vida de un producto digital.</p>
+      <p data-es="He gestionado catálogos en Shopify, Amazon y Mercado Libre, administrado inventarios con ERP y digitalizado documentación a gran escala. Paralelamente, desarrollo aplicaciones web y sistemas de gestión, principalmente con PHP y MySQL." data-en="I've managed catalogs on Shopify, Amazon, and Mercado Libre, administered inventories with ERP, and digitized documentation at scale. Alongside this, I develop web applications and management systems, primarily with PHP and MySQL.">He gestionado catálogos en Shopify, Amazon y Mercado Libre, administrado inventarios con ERP y digitalizado documentación a gran escala. Paralelamente, desarrollo aplicaciones web y sistemas de gestión, principalmente con PHP y MySQL.</p>
+      <p data-es="Busco una posición donde pueda aportar tanto en el área técnica como en la operativa, en modalidad remota o híbrida." data-en="I'm looking for a position where I can contribute both technically and operationally, in a remote or hybrid arrangement.">Busco una posición donde pueda aportar tanto en el área técnica como en la operativa, en modalidad remota o híbrida.</p>
+    </div>
+    <div class="about-facts reveal">
+      <div class="fact-card">
+        <p class="fact-label" data-es="Formación" data-en="Education">Formación</p>
+        <p class="fact-value">FiTecH · CETIS 14</p>
+      </div>
+      <div class="fact-card">
+        <p class="fact-label" data-es="Ubicación" data-en="Location">Ubicación</p>
+        <p class="fact-value" data-es="Zapopan, Jalisco · Remoto preferido" data-en="Zapopan, Jalisco · Remote preferred">Zapopan, Jalisco · Remoto preferido</p>
+      </div>
+      <div class="fact-card">
+        <p class="fact-label" data-es="Idiomas" data-en="Languages">Idiomas</p>
+        <p class="fact-value" data-es="Español nativo · Inglés B2" data-en="Native Spanish · English B2">Español nativo · Inglés B2</p>
+      </div>
+      <div class="fact-card">
+        <p class="fact-label" data-es="Disponibilidad" data-en="Availability">Disponibilidad</p>
+        <p class="fact-value" data-es="Inmediata" data-en="Immediate">Inmediata</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal" data-es="Habilidades" data-en="Skills">Habilidades</p>
+  <h2 class="reveal" data-es="Stack <em>técnico</em>" data-en="Technical <em>stack</em>">Stack <em>técnico</em></h2>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <p class="skill-group-title" data-es="Lenguajes" data-en="Languages">Lenguajes</p>
+      <div class="skill-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">C#</span>
+        <span class="tag">PHP</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">C++</span>
+        <span class="tag">HTML / CSS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title" data-es="Frameworks & Librerías" data-en="Frameworks & Libraries">Frameworks & Librerías</p>
+      <div class="skill-tags">
+        <span class="tag">.NET</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">Java Swing</span>
+        <span class="tag learning">Spring Boot ✦</span>
+        <span class="tag learning">React ✦</span>
+        <span class="tag learning">Laravel ✦</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title" data-es="Bases de datos & Herramientas" data-en="Databases & Tools">Bases de datos & Herramientas</p>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">SQL Server</span>
+        <span class="tag">Git</span>
+        <span class="tag">NetBeans</span>
+        <span class="tag">Visual Studio</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title" data-es="E-commerce & Operaciones" data-en="E-commerce & Operations">E-commerce & Operaciones</p>
+      <div class="skill-tags">
+        <span class="tag">Shopify</span>
+        <span class="tag">Amazon Seller</span>
+        <span class="tag">Mercado Libre</span>
+        <span class="tag">ERP</span>
+        <span class="tag">Inventarios</span>
+        <span class="tag">Digitalización</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-size: 0.72rem; color: var(--muted); text-align: right;">
+    <span data-es="✦ En aprendizaje activo" data-en="✦ Currently learning">✦ En aprendizaje activo</span>
+  </p>
+</section>
+
+<div class="gold-divider"></div>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal" data-es="Proyectos" data-en="Projects">Proyectos</p>
+  <h2 class="reveal" data-es="Aplicaciones que <em>construyo</em>" data-en="Applications I <em>build</em>">Aplicaciones que <em>construyo</em></h2>
+  <p class="projects-intro reveal" data-es="Sistemas funcionales que desarrollé para resolver necesidades concretas. Explora las capturas para conocer sus interfaces y módulos." data-en="Functional systems I developed to solve practical needs. Browse the screenshots to explore their interfaces and modules.">Sistemas funcionales que desarrollé para resolver necesidades concretas. Explora las capturas para conocer sus interfaces y módulos.</p>
+
+  <div class="projects-list reveal">
+
+    <article class="project-item project-card">
+      <span class="project-num">01</span>
+      <div class="project-body">
+        <div class="project-cover"><img src="Portafolio/BelovedPets/BelovedPets - Bienvenida.png" alt="Página principal de Beloved Pets" loading="lazy"></div>
+        <p class="project-name">Beloved Pets</p>
+        <p class="project-kicker" data-es="Clínica veterinaria · Tienda · Administración" data-en="Veterinary clinic · Store · Administration">Clínica veterinaria · Tienda · Administración</p>
+        <p class="project-desc" data-es="Plataforma integral para una clínica veterinaria: sitio público y catálogo, carrito, cuentas de clientes, registro de mascotas, citas, historial clínico y vacunación. Incluye administración, inventario, alertas de stock y punto de venta con recibos imprimibles." data-en="An all-in-one veterinary clinic platform: public website and catalog, cart, customer accounts, pet profiles, appointments, medical history and vaccination records. Includes admin tools, inventory, low-stock alerts and a POS with printable receipts.">Plataforma integral para una clínica veterinaria: sitio público y catálogo, carrito, cuentas de clientes, registro de mascotas, citas, historial clínico y vacunación. Incluye administración, inventario, alertas de stock y punto de venta con recibos imprimibles.</p>
+        <div class="project-tags"><span class="ptag">PHP 8.2+</span><span class="ptag">MySQL / MariaDB</span><span class="ptag">Security</span><span class="ptag">Installer</span></div>
+        <p class="project-private" data-es="Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>" data-en="Independent project · Source code available on <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>">Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a></p>
+        <button class="gallery-btn" type="button" data-gallery="belovedpets" data-es="Explorar capturas ↗" data-en="Browse screenshots ↗">Explorar capturas ↗</button>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+    <article class="project-item project-card">
+      <span class="project-num">02</span>
+      <div class="project-body">
+        <div class="project-cover"><img src="Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161301.png" alt="Página principal de AFS Style" loading="lazy"></div>
+        <p class="project-name">AFS Style</p>
+        <p class="project-kicker" data-es="E-commerce · Moda · Panel administrativo" data-en="E-commerce · Fashion · Admin panel">E-commerce · Moda · Panel administrativo</p>
+        <p class="project-desc" data-es="Tienda de ropa en línea con catálogo, fichas de producto, carrito, wishlist, cuentas de clientes, checkout, direcciones de entrega, historial y cancelación de pedidos en proceso. Panel de administración para productos, pedidos, clientes y mensajes." data-en="Online clothing store with catalog, product pages, cart, wishlist, customer accounts, checkout, delivery addresses, order history and cancellation of in-progress orders. Admin panel for products, orders, customers and messages.">Tienda de ropa en línea con catálogo, fichas de producto, carrito, wishlist, cuentas de clientes, checkout, direcciones de entrega, historial y cancelación de pedidos en proceso. Panel de administración para productos, pedidos, clientes y mensajes.</p>
+        <div class="project-tags"><span class="ptag">PHP 8.2+</span><span class="ptag">MySQL</span><span class="ptag">E-commerce</span><span class="ptag">CSRF protection</span></div>
+        <p class="project-private" data-es="Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>" data-en="Independent project · Source code available on <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>">Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a></p>
+        <button class="gallery-btn" type="button" data-gallery="afs" data-es="Explorar capturas ↗" data-en="Browse screenshots ↗">Explorar capturas ↗</button>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+    <article class="project-item project-card">
+      <span class="project-num">03</span>
+      <div class="project-body">
+        <div class="project-cover"><img src="Portafolio/Aurora/Aurora - Interfaz.png" alt="Dashboard del sistema Aurora" loading="lazy"></div>
+        <p class="project-name">Aurora</p>
+        <p class="project-kicker" data-es="Gestión bibliotecaria · Reportes PDF" data-en="Library management · PDF reports">Gestión bibliotecaria · Reportes PDF</p>
+        <p class="project-desc" data-es="Sistema de gestión de biblioteca con catálogo de libros, registro de miembros, préstamos, devoluciones, préstamos vencidos y multas. Maneja cuentas de Administrador y Bibliotecario, dashboard, estadísticas y exportación de reportes en PDF." data-en="Library management system with book catalog, member registration, loans, returns, overdue loans and fines. Supports Admin and Librarian roles, dashboard, statistics and PDF report exports.">Sistema de gestión de biblioteca con catálogo de libros, registro de miembros, préstamos, devoluciones, préstamos vencidos y multas. Maneja cuentas de Administrador y Bibliotecario, dashboard, estadísticas y exportación de reportes en PDF.</p>
+        <div class="project-tags"><span class="ptag">PHP 8.2+</span><span class="ptag">MySQL / MariaDB</span><span class="ptag">mPDF</span><span class="ptag">Role-based access</span></div>
+        <p class="project-private" data-es="Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>" data-en="Independent project · Source code available on <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>">Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a></p>
+        <button class="gallery-btn" type="button" data-gallery="aurora" data-es="Explorar capturas ↗" data-en="Browse screenshots ↗">Explorar capturas ↗</button>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+    <article class="project-item project-card">
+      <span class="project-num">04</span>
+      <div class="project-body">
+        <div class="project-cover"><img src="Portafolio/Yuki/Yuki - Home.png" alt="Dashboard del sistema Yuki" loading="lazy"></div>
+        <p class="project-name">Yuki</p>
+        <p class="project-kicker" data-es="Inventario y punto de venta" data-en="Inventory &amp; point of sale">Inventario y punto de venta</p>
+        <p class="project-desc" data-es="Aplicación de escritorio en Java para controlar inventario y ventas: login con roles (Administrador, Vendedor, Almacenero), CRUD de categorías, productos, clientes y proveedores, entradas y salidas de mercancía, reportes en PDF y dashboard con gráficas. Interfaz basada en un tutorial." data-en="Java desktop app for inventory and sales control: role-based login (Admin, Seller, Warehouse), CRUD for categories, products, customers and suppliers, stock entries and exits, PDF reports and a dashboard with charts. UI design based on a tutorial.">Aplicación de escritorio en Java para controlar inventario y ventas: login con roles (Administrador, Vendedor, Almacenero), CRUD de categorías, productos, clientes y proveedores, entradas y salidas de mercancía, reportes en PDF y dashboard con gráficas. Interfaz basada en un tutorial.</p>
+        <div class="project-tags"><span class="ptag">Java</span><span class="ptag">MySQL</span><span class="ptag">Swing</span><span class="ptag">CRUD</span></div>
+        <p class="project-private" data-es="Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>" data-en="Independent project · Source code available on <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a>">Proyecto independiente · Código disponible en <a href='https://ko-fi.com/phoenixrosee' target='_blank' rel='noopener' class='kofi-link'>Ko-fi ↗</a></p>
+        <button class="gallery-btn" type="button" data-gallery="yuki" data-es="Explorar capturas ↗" data-en="Browse screenshots ↗">Explorar capturas ↗</button>
+      </div>
+      <span class="project-arrow">↗</span>
+    </article>
+
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal" data-es="Experiencia" data-en="Experience">Experiencia</p>
+  <h2 class="reveal" data-es="<em>Trayectoria</em><br>profesional" data-en="Professional<br><em>journey</em>"><em>Trayectoria</em><br>profesional</h2>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <p class="exp-period" data-es="E-commerce" data-en="E-commerce">E-commerce</p>
+      <div>
+        <p class="exp-role" data-es="Gestión de catálogos digitales" data-en="Digital Catalog Management">Gestión de catálogos digitales</p>
+        <p class="exp-company">Shopify · Amazon · Mercado Libre</p>
+        <p class="exp-desc" data-es="Alta y edición masiva de productos, optimización de listings, gestión de precios e inventario en plataformas de venta online. Trabajo con métricas de visibilidad y conversión." data-en="Bulk product upload and editing, listing optimization, price and inventory management across online marketplaces. Working with visibility and conversion metrics.">Alta y edición masiva de productos, optimización de listings, gestión de precios e inventario en plataformas de venta online.</p>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <p class="exp-period" data-es="Administración" data-en="Operations">Administración</p>
+      <div>
+        <p class="exp-role" data-es="Control de inventario con ERP" data-en="ERP Inventory Control">Control de inventario con ERP</p>
+        <p class="exp-company" data-es="Sistemas ERP" data-en="ERP Systems">Sistemas ERP</p>
+        <p class="exp-desc" data-es="Administración de entradas y salidas de almacén, conciliación de inventario físico vs. sistema, generación de reportes y coordinación con áreas de compras y ventas." data-en="Warehouse inbound/outbound management, physical vs. system inventory reconciliation, report generation, and coordination with purchasing and sales teams.">Administración de entradas y salidas de almacén, conciliación de inventario físico vs. sistema, generación de reportes.</p>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <p class="exp-period" data-es="Operaciones" data-en="Operations">Operaciones</p>
+      <div>
+        <p class="exp-role" data-es="Digitalización de documentos" data-en="Document Digitization">Digitalización de documentos</p>
+        <p class="exp-company" data-es="Gestión documental" data-en="Document Management">Gestión documental</p>
+        <p class="exp-desc" data-es="Captura, organización y digitalización de archivos físicos a gran escala. Gestión de bases de datos documentales y control de versiones de expedientes." data-en="Large-scale capture, organization, and digitization of physical files. Management of document databases and record version control.">Captura, organización y digitalización de archivos físicos a gran escala. Gestión de bases de datos documentales.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <p class="section-label reveal" style="justify-content: center;" data-es="Contacto" data-en="Contact">Contacto</p>
+  <h2 class="reveal" data-es="¿Construimos algo <em>juntos</em>?" data-en="Shall we build something <em>together</em>?">¿Construimos algo <em>juntos</em>?</h2>
+  <p class="contact-sub reveal" data-es="Estoy en búsqueda activa de oportunidades. Escríbeme, con gusto platicamos." data-en="I'm actively looking for opportunities. Reach out — let's talk.">Estoy en búsqueda activa de oportunidades. Escríbeme, con gusto platicamos.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:ovallelarasandraberenice@gmail.com" class="contact-link" data-es="✉ Correo electrónico" data-en="✉ Email">✉ Correo electrónico</a>
+    <a href="https://www.linkedin.com/in/sandra-berenice-ovalle-lara" target="_blank" rel="noopener" class="contact-link">↗ LinkedIn</a>
+    <a href="https://github.com/SandraOvalleDev" target="_blank" rel="noopener" class="contact-link">↗ GitHub</a>
+    <a href="https://ko-fi.com/phoenixrosee" target="_blank" rel="noopener" class="contact-link">↗ Ko-fi</a>
+  </div>
+</div>
+
+
+<div class="gallery-modal" id="galleryModal" aria-hidden="true">
+  <div class="gallery-modal-header">
+    <h2 class="gallery-modal-title" id="galleryTitle">Project screenshots</h2>
+    <button class="gallery-close" id="galleryClose" aria-label="Close gallery">×</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div>
+<div class="image-viewer" id="imageViewer" aria-hidden="true">
+  <button class="image-viewer-close" aria-label="Close image">×</button>
+  <img id="viewerImage" alt="">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Sandra Ovalle — Portafolio</span>
+  <span class="footer-note" data-es="Diseñado y desarrollado con intención · 2025" data-en="Designed and built with intention · 2025">Diseñado y desarrollado con intención · 2025</span>
+</footer>
+
+<script>
+  // LANGUAGE TOGGLE
+  let lang = 'es';
+  const toggle = document.getElementById('langToggle');
+
+  function applyLang(l) {
+    document.querySelectorAll('[data-es]').forEach(el => {
+      const txt = l === 'es' ? el.getAttribute('data-es') : el.getAttribute('data-en');
+      if (txt) el.innerHTML = txt;
+    });
+    toggle.textContent = l === 'es' ? 'EN' : 'ES';
+    document.documentElement.lang = l;
+  }
+
+  toggle.addEventListener('click', () => {
+    lang = lang === 'es' ? 'en' : 'es';
+    applyLang(lang);
+  });
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Screenshot galleries
+  const galleryData = {"afs": [["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161301.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161301.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161315.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161315.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161324.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161324.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161339.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161339.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161347.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161347.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161422.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161422.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161822.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161822.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161844.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161844.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161853.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161853.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161904.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 161904.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162649.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162649.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162659.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162659.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162705.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162705.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162712.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162712.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162718.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162718.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162728.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162728.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162752.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162752.png"], ["Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162800.png", "Portafolio/AFS_Style/Captura de pantalla 2026-10-27 162800.png"]], "aurora": [["Portafolio/Aurora/Aurora - Administradores.png", "Portafolio/Aurora/Aurora - Administradores.png"], ["Portafolio/Aurora/Aurora - Interfaz.png", "Portafolio/Aurora/Aurora - Interfaz.png"], ["Portafolio/Aurora/Aurora - Libros.png", "Portafolio/Aurora/Aurora - Libros.png"], ["Portafolio/Aurora/Aurora - Login.png", "Portafolio/Aurora/Aurora - Login.png"], ["Portafolio/Aurora/Aurora - Prestamos vencidos.png", "Portafolio/Aurora/Aurora - Prestamos vencidos.png"], ["Portafolio/Aurora/Aurora - Prestamos.png", "Portafolio/Aurora/Aurora - Prestamos.png"], ["Portafolio/Aurora/Aurora - Reportes.png", "Portafolio/Aurora/Aurora - Reportes.png"], ["Portafolio/Aurora/Aurora - Sanciones.png", "Portafolio/Aurora/Aurora - Sanciones.png"], ["Portafolio/Aurora/Aurora _ Usuarios.png", "Portafolio/Aurora/Aurora _ Usuarios.png"]], "belovedpets": [["Portafolio/BelovedPets/BelovedPets - Accesorios.png", "Portafolio/BelovedPets/BelovedPets - Accesorios.png"], ["Portafolio/BelovedPets/BelovedPets - Agendar.png", "Portafolio/BelovedPets/BelovedPets - Agendar.png"], ["Portafolio/BelovedPets/BelovedPets - Alimentos.png", "Portafolio/BelovedPets/BelovedPets - Alimentos.png"], ["Portafolio/BelovedPets/BelovedPets - Bienvenida.png", "Portafolio/BelovedPets/BelovedPets - Bienvenida.png"], ["Portafolio/BelovedPets/BelovedPets - Carrito.png", "Portafolio/BelovedPets/BelovedPets - Carrito.png"], ["Portafolio/BelovedPets/BelovedPets - Compras.png", "Portafolio/BelovedPets/BelovedPets - Compras.png"], ["Portafolio/BelovedPets/BelovedPets - Contacto.png", "Portafolio/BelovedPets/BelovedPets - Contacto.png"], ["Portafolio/BelovedPets/BelovedPets - Crear cuenta.png", "Portafolio/BelovedPets/BelovedPets - Crear cuenta.png"], ["Portafolio/BelovedPets/BelovedPets - Farmacia.png", "Portafolio/BelovedPets/BelovedPets - Farmacia.png"], ["Portafolio/BelovedPets/BelovedPets - Higiene.png", "Portafolio/BelovedPets/BelovedPets - Higiene.png"], ["Portafolio/BelovedPets/BelovedPets - Login.png", "Portafolio/BelovedPets/BelovedPets - Login.png"], ["Portafolio/BelovedPets/BelovedPets - Recien llegados.png", "Portafolio/BelovedPets/BelovedPets - Recien llegados.png"], ["Portafolio/BelovedPets/BelovedPets - Servicios clinica.png", "Portafolio/BelovedPets/BelovedPets - Servicios clinica.png"], ["Portafolio/BelovedPets/BelovedPets - Servicios.png", "Portafolio/BelovedPets/BelovedPets - Servicios.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215626.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215626.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215655.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215655.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215722.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215722.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215729.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215729.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215735.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215735.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215743.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215743.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215752.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215752.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215805.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215805.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215813.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215813.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215855.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215855.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215904.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 215904.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 220025.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 220025.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 220034.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 220034.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221035.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221035.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221057.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221057.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221154.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221154.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221218.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 221218.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 222437.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 222437.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 222457.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 222457.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 222710.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 222710.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223314.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223314.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223321.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223321.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223342.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223342.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223423.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223423.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223814.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223814.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223823.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223823.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223842.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223842.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223911.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223911.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223932.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223932.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223944.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223944.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223953.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 223953.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 224819.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 224819.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 224904.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 224904.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-29 224916.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-29 224916.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-31 161004.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-31 161004.png"], ["Portafolio/BelovedPets/Captura de pantalla 2026-10-31 161505.png", "Portafolio/BelovedPets/Captura de pantalla 2026-10-31 161505.png"]], "yuki": [["Portafolio/Yuki/Yuki - Categorias.png", "Categorías"], ["Portafolio/Yuki/Yuki - Clientes.png", "Registro de clientes"], ["Portafolio/Yuki/Yuki - Entradas.png", "Entradas de inventario"], ["Portafolio/Yuki/Yuki - Home.png", "Dashboard"], ["Portafolio/Yuki/Yuki - Login.png", "Inicio de sesión"], ["Portafolio/Yuki/Yuki - Productos.png", "Registro de productos"], ["Portafolio/Yuki/Yuki - Proveedores.png", "Registro de proveedores"], ["Portafolio/Yuki/Yuki - Registro salidas.png", "Registro de salidas"], ["Portafolio/Yuki/Yuki - Registro usuarios.png", "Usuarios y roles"], ["Portafolio/Yuki/Yuki - Salidas.png", "Listado de salidas"]]};
+  const projectTitles = {afs:'AFS Style',aurora:'Aurora',belovedpets:'Beloved Pets',yuki:'Yuki'};
+  const galleryModal=document.getElementById('galleryModal');
+  const galleryGrid=document.getElementById('galleryGrid');
+  const galleryTitle=document.getElementById('galleryTitle');
+  const imageViewer=document.getElementById('imageViewer');
+  const viewerImage=document.getElementById('viewerImage');
+  document.querySelectorAll('[data-gallery]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const key=btn.dataset.gallery;
+      galleryTitle.textContent=projectTitles[key]+' — '+(lang==='es'?'Capturas de pantalla':'Screenshots');
+      galleryGrid.innerHTML='';
+      galleryData[key].forEach(([src,label])=>{
+        const item=document.createElement('button');
+        item.className='gallery-thumb';
+        item.type='button';
+        item.innerHTML=`<img loading="lazy" src="${src}" alt="${label.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"><p>${label}</p>`;
+        item.addEventListener('click',()=>{
+          viewerImage.src=src; viewerImage.alt=label;
+          imageViewer.classList.add('open'); imageViewer.setAttribute('aria-hidden','false');
+        });
+        galleryGrid.appendChild(item);
+      });
+      galleryModal.classList.add('open'); galleryModal.setAttribute('aria-hidden','false');
+      document.body.style.overflow='hidden';
+    });
+  });
+  function closeGallery(){
+    galleryModal.classList.remove('open'); galleryModal.setAttribute('aria-hidden','true');
+    imageViewer.classList.remove('open'); imageViewer.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.getElementById('galleryClose').addEventListener('click',closeGallery);
+  imageViewer.addEventListener('click',e=>{if(e.target===imageViewer || e.target.classList.contains('image-viewer-close')) imageViewer.classList.remove('open');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeGallery();}});
+
+</script>
+</body>
+</html>
